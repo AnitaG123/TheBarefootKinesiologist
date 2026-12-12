@@ -179,6 +179,13 @@ footer{background:var(--darker);padding:64px 64px 36px;border-top:0.5px solid rg
       <p class="ty-body">Thank you for choosing yourself. Your confirmation email is on its way with your session time and everything you need to arrive feeling settled. If anything comes up before then, just reply to that email.</p>
     </div>
 
+    <!-- INTAKE variant (thank-you.html?type=intake) — for First Steps & Rewild bookings -->
+    <div class="ty-variant" id="variant-intake">
+      <h1 class="ty-headline">Your session is <em>booked.</em></h1>
+      <p class="ty-body">Thank you for choosing yourself. Your confirmation email is on its way. Before we meet, please take ten minutes to fill in your <strong>client intake form</strong>. It helps me understand a little about you, so we can make the most of our time together.</p>
+      <a href="https://form.jotform.com/262651033327047" class="btn-primary" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block;">Fill in my intake form</a>
+    </div>
+
     <!-- JOURNAL variant -->
     <div class="ty-variant" id="variant-journal">
       <h1 class="ty-headline">Your journal is <em>ready.</em></h1>
@@ -257,7 +264,7 @@ footer{background:var(--darker);padding:64px 64px 36px;border-top:0.5px solid rg
   var params = new URLSearchParams(window.location.search);
   var type = params.get('type');
   if(type === 'waitlist') type = 'booked';
-  if(type === 'booked' || type === 'journal') {
+  if(type === 'booked' || type === 'intake' || type === 'journal') {
     document.getElementById('variant-default').classList.remove('active');
     document.getElementById('variant-' + type).classList.add('active');
   }
