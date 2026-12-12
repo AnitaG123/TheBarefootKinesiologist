@@ -141,7 +141,7 @@ footer{background:var(--darker);padding:64px 64px 36px;border-top:0.5px solid rg
       <li><a href="about.html">Anita</a></li>
       <li><a href="musings.html">Musings</a></li>
       <li><a href="quiz.html">Quiz</a></li>
-    <li><a href="sessions.html" class="nav-mobile-cta">Join the Waitlist</a></li>
+    <li><a href="sessions.html#sessions" class="nav-mobile-cta">Book a Session</a></li>
   </ul>
 </div>
 
@@ -153,7 +153,7 @@ footer{background:var(--darker);padding:64px 64px 36px;border-top:0.5px solid rg
     <li><a href="about.html">Anita</a></li>
     <li><a href="musings.html">Musings</a></li>
     <li><a href="quiz.html">Quiz</a></li>
-    <li><a href="sessions.html" class="nav-cta">Join the Waitlist</a></li>
+    <li><a href="sessions.html#sessions" class="nav-cta">Book a Session</a></li>
   </ul>
   <button class="nav-hamburger" id="navHamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
@@ -173,10 +173,10 @@ footer{background:var(--darker);padding:64px 64px 36px;border-top:0.5px solid rg
     <div class="ty-ring">&#x2713;</div>
     <div class="ty-eyebrow">You are on your way</div>
 
-    <!-- WAITLIST variant -->
-    <div class="ty-variant" id="variant-waitlist">
-      <h1 class="ty-headline">You are <em>on the list.</em></h1>
-      <p class="ty-body">Anita will be in touch personally when a space opens &mdash; or sooner if you have questions. There is no pressure and no clock. You have taken the first brave step of saying: I am ready when the time is right.</p>
+    <!-- BOOKED variant (thank-you.html?type=booked) -->
+    <div class="ty-variant" id="variant-booked">
+      <h1 class="ty-headline">Your session is <em>booked.</em></h1>
+      <p class="ty-body">Thank you for choosing yourself. Your confirmation email is on its way with your session time and everything you need to arrive feeling settled. If anything comes up before then, just reply to that email.</p>
     </div>
 
     <!-- JOURNAL variant -->
@@ -223,7 +223,7 @@ footer{background:var(--darker);padding:64px 64px 36px;border-top:0.5px solid rg
     <div>
       <div class="footer-col-head">Connect</div>
       <ul class="footer-list">
-        <li><a href="sessions.html">Join the Waitlist</a></li>
+        <li><a href="sessions.html#sessions">Book a Session</a></li>
         <li><a href="mailto:hello@thebarefootkinesiologist.com" onclick="openEnquiry('');return false;">Send an Enquiry</a></li>
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="disclaimer.html">Disclaimer</a></li>
@@ -252,11 +252,12 @@ footer{background:var(--darker);padding:64px 64px 36px;border-top:0.5px solid rg
 </footer>
 
 <script>
-// Show correct variant based on URL param: ?type=waitlist or ?type=journal
+// Show correct variant based on URL param: ?type=booked or ?type=journal
 (function(){
   var params = new URLSearchParams(window.location.search);
   var type = params.get('type');
-  if(type === 'waitlist' || type === 'journal') {
+  if(type === 'waitlist') type = 'booked';
+  if(type === 'booked' || type === 'journal') {
     document.getElementById('variant-default').classList.remove('active');
     document.getElementById('variant-' + type).classList.add('active');
   }
@@ -277,7 +278,7 @@ window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', w
 </script>
 
 <style>
-/* Enquiry pop-up — complete styles (so it works on pages without the waitlist pop-up) */
+/* Enquiry pop-up — complete styles (so it works on pages without the booking pop-up) */
 #enqBackdrop{position:fixed;inset:0;z-index:9000;background:rgba(14,28,26,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s;font-family:'Jost',sans-serif;}
 #enqBackdrop.open{opacity:1;pointer-events:all;}
 #enqBackdrop *,#enqBackdrop *::before,#enqBackdrop *::after{box-sizing:border-box;margin:0;padding:0;}

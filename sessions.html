@@ -542,7 +542,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
 .reveal-r.on{opacity:1;transform:translateX(0);}
 .d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
 
-/* === WAITLIST MODAL === */
+/* === BOOKING MODAL (base styles) === */
 .wl-backdrop{position:fixed;inset:0;z-index:9000;background:rgba(14,28,26,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s;}
 .wl-backdrop.open{opacity:1;pointer-events:all;}
 .wl-modal{background:var(--dark);width:100%;max-width:520px;border-radius:4px;border:0.5px solid rgba(107,165,160,.22);position:relative;overflow:hidden;transform:translateY(32px) scale(0.97);transition:transform .42s cubic-bezier(.22,1,.36,1);}
@@ -588,7 +588,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
       <li><a href="about.html">Anita</a></li>
       <li><a href="musings.html">Musings</a></li>
       <li><a href="quiz.html">Quiz</a></li>
-    <li><a href="#" onclick="openWaitlist('');return false;" class="nav-mobile-cta">Join the Waitlist</a></li>
+    <li><a href="sessions.html#sessions" onclick="openBooking();return false;" class="nav-mobile-cta">Book a Session</a></li>
   </ul>
 </div>
 
@@ -601,7 +601,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
     <li><a href="about.html">Anita</a></li>
     <li><a href="musings.html">Musings</a></li>
     <li><a href="quiz.html">Quiz</a></li>
-    <li><a href="#" class="nav-cta" onclick="openWaitlist('');return false;">Join the Waitlist</a></li>
+    <li><a href="sessions.html#sessions" class="nav-cta" onclick="openBooking();return false;">Book a Session</a></li>
   </ul>
   <button class="nav-hamburger" id="navHamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
@@ -698,8 +698,8 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
         <li>Emotional release & rebalancing</li>
         <li>Post-session integration notes</li>
       </ul>
-      <a href="#" class="session-link" onclick="openWaitlist('The First Step Session');return false;">Join the waitlist →</a>
-      <p class="waitlist-note">Spaces are limited. Join the waitlist and Anita will be in touch when availability opens.</p>
+      <a href="https://cal.com/thebarefootkinesiologist/first-steps" target="_blank" rel="noopener" class="session-link">Book First Steps →</a>
+      <p class="waitlist-note">A small number of times each week &mdash; Tuesday, Wednesday &amp; Thursday evenings and Saturday mornings (Perth time).</p>
     </div>
 
     <!-- REWILD PACKAGE - FEATURED -->
@@ -714,8 +714,8 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
           <div class="session-price-note">1 × 75 min + 5 × 60 min · 3 months · online</div>
           <div class="session-rule" style="background:rgba(107,165,160,.5);"></div>
           <p class="session-desc">A three-month container for women ready to stop living on autopilot and start choosing themselves. Six sessions that build on each other — shedding what was never yours, returning to what always was.</p>
-          <a href="#" class="session-link" onclick="openWaitlist('The Rewild Package');return false;">Join the waitlist</a>
-          <p class="waitlist-note">Anita works with a small number of Rewild clients at any one time. Join the waitlist to secure your place when a space opens.</p>
+          <a href="https://cal.com/thebarefootkinesiologist/rewild-package" target="_blank" rel="noopener" class="session-link">Book the Rewild Package</a>
+          <p class="waitlist-note">Book your first 75-minute session to begin. Anita will plan your remaining five sessions with you from there.</p>
         </div>
         <div class="featured-right">
           <ul class="session-list" style="margin-bottom:0;">
@@ -748,8 +748,8 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
             <li>Flexible pause & restart</li>
             <li>Priority booking access</li>
           </ul>
-          <a href="#" class="session-link" onclick="openWaitlist('Steady Tides');return false;">Join the waitlist →</a>
-          <p class="waitlist-note">Spaces are limited. Join the waitlist and Anita will be in touch when availability opens.</p>
+          <a href="https://cal.com/thebarefootkinesiologist/steady-tides" target="_blank" rel="noopener" class="session-link">Book Steady Tides →</a>
+          <p class="waitlist-note">A small number of times each week &mdash; Tuesday, Wednesday &amp; Thursday evenings and Saturday mornings (Perth time).</p>
         </div>
       </div>
     </div>
@@ -933,13 +933,13 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
 
     <div class="faq-item reveal d3">
       <button class="faq-question" onclick="toggleFaq(this)">
-        <span class="faq-q-text">How do I join the waitlist?</span>
+        <span class="faq-q-text">How do I book?</span>
         <span class="faq-icon">+</span>
       </button>
       <div class="faq-answer">
-        <p>Simply click any of the waitlist buttons on this page and send Anita a message. Let her know which session or package you are interested in, and a little about where you are right now — even a sentence or two is enough.</p>
-        <p>Anita works with a small number of women at any one time so that each client receives her full attention. She will be in touch when a space opens, or to have a conversation if you are not sure which option is right for you.</p>
-        <p>There is no pressure and no obligation. The waitlist is simply a way of saying: <em>I am ready when the time is right.</em></p>
+        <p>Choose the session that feels right and click its booking button. You will see the times available &mdash; Anita keeps a small number each week: Tuesday, Wednesday and Thursday at 6pm, and Saturday at 9am and 11am (Perth time). The booking page shows each time in your own time zone.</p>
+        <p>Payment is taken when you book and your confirmation arrives by email straight away. If you would prefer a recorded session rather than a live one, just mention it in the booking notes.</p>
+        <p>Not sure which session is right for you? You are always welcome to <a href="mailto:hello@thebarefootkinesiologist.com" onclick="if(typeof openEnquiry==='function'){openEnquiry('Is this right for me?');return false;}">ask Anita first</a>.</p>
       </div>
     </div>
 
@@ -965,10 +965,10 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
       That persistent feeling that there is more — that is not restlessness. That is recognition. You don't need a plan. You just need the brave decision to begin.
     </p>
     <div class="cta-buttons reveal d3">
-      <a href="#" class="btn-primary" onclick="openWaitlist('');return false;">Join the waitlist</a>
+      <a href="sessions.html#sessions" class="btn-primary" onclick="openBooking();return false;">Book a session</a>
       <a href="about.html" class="btn-ghost">Meet Anita first</a>
     </div>
-    <p class="cta-waitlist reveal d4">Anita works with a small number of women at any one time. Joining the waitlist reserves your place.</p>
+    <p class="cta-waitlist reveal d4">Anita offers a small number of session times each week, so every woman she works with is held with her full attention.</p>
   </div>
 </section>
 
@@ -993,7 +993,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
     <div>
       <div class="footer-col-head">Connect</div>
       <ul class="footer-list">
-        <li><a href="#" onclick="openWaitlist('');return false;">Join the Waitlist</a></li>
+        <li><a href="sessions.html#sessions" onclick="openBooking();return false;">Book a Session</a></li>
         <li><a href="mailto:hello@thebarefootkinesiologist.com" onclick="openEnquiry('');return false;">Send an Enquiry</a></li>
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="disclaimer.html">Disclaimer</a></li>
@@ -1087,119 +1087,63 @@ function toggleFaq(btn) {
 })();
 </script>
 
-<!-- WAITLIST MODAL -->
-<!-- Netlify form detection (hidden) -->
-<form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="text" name="name"><input type="email" name="email">
-  <input type="text" name="session"><textarea name="message"></textarea>
-  <input type="text" name="bot-field">
-</form>
-<div class="wl-backdrop" id="wlBackdrop">
+<!-- BOOKING MODAL -->
+<style>
+.bk-options{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+.bk-option{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:0.5px solid rgba(107,165,160,.26);border-radius:2px;background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .2s,background .2s,transform .2s;}
+.bk-option:hover{border-color:var(--glass,#6BA5A0);background:rgba(107,165,160,.1);transform:translateX(3px);}
+.bk-name{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-style:italic;font-weight:300;color:#E8DDD0;line-height:1.2;}
+.bk-meta{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(157,205,200,.6);margin-top:4px;}
+.bk-arrow{font-size:16px;color:#6BA5A0;flex-shrink:0;}
+.bk-times{padding:18px 20px;border-left:2px solid #B86B4C;background:rgba(184,107,76,.07);margin-bottom:8px;}
+.bk-times p{font-size:13px;font-weight:300;line-height:1.8;color:#E8DDD0;}
+.bk-times small{display:block;font-size:11px;color:rgba(157,205,200,.5);margin-top:6px;line-height:1.6;}
+.bk-ask a{color:rgba(157,205,200,.75);border-bottom:0.5px solid rgba(157,205,200,.35);text-decoration:none;}
+#wlBackdrop .wl-modal{max-height:calc(100vh - 32px);overflow-y:auto;}
+</style>
+<div class="wl-backdrop" id="wlBackdrop" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
   <div class="wl-modal">
     <div class="wl-accent"></div>
-    <button class="wl-close" onclick="closeWaitlist()" aria-label="Close">&#x2715;</button>
-    <div id="wlFormView">
-      <div class="wl-body">
-        <div class="wl-eyebrow"><div class="wl-eyebrow-line"></div>Reserve your place</div>
-        <h2 class="wl-title">Join the waitlist</h2>
-        <p class="wl-sub">Send Anita a note and she will be in touch personally when a space opens &mdash; or sooner, if you have questions.</p>
-        <span class="wl-session-label">I&rsquo;m interested in&hellip;</span>
-        <div class="wl-pills" id="wlPillGroup">
-          <button class="wl-pill" onclick="wlSelectPill(this)">The First Step Session</button>
-          <button class="wl-pill" onclick="wlSelectPill(this)">The Rewild Package</button>
-          <button class="wl-pill" onclick="wlSelectPill(this)">Steady Tides</button>
-          <button class="wl-pill" onclick="wlSelectPill(this)">Not sure yet</button>
-        </div>
-        <div class="wl-row">
-          <label for="wlName">Your first name</label>
-          <input type="text" id="wlName" placeholder="First name">
-        </div>
-        <div class="wl-row">
-          <label for="wlEmail">Your email address</label>
-          <input type="email" id="wlEmail" placeholder="Email address">
-        </div>
-        <div class="wl-row">
-          <label for="wlMsg">Where are you right now? <span style="opacity:.4;font-size:9px;letter-spacing:.05em;text-transform:none;">optional</span></label>
-          <textarea id="wlMsg" rows="3" placeholder="A little about what brought you here..."></textarea>
-        </div>
-        <button class="wl-submit" onclick="wlSubmit()">Send my details to Anita</button>
-        <p class="wl-note">No pressure, no obligation. Anita will be in touch personally.</p>
+    <button class="wl-close" onclick="closeBooking()" aria-label="Close">&#x2715;</button>
+    <div class="wl-body">
+      <div class="wl-eyebrow"><div class="wl-eyebrow-line"></div>Book a session</div>
+      <h2 class="wl-title" id="bkTitle">Choose your path</h2>
+      <p class="wl-sub">Pick the session that feels right, then choose a time. Payment is taken when you book and your confirmation arrives by email straight away.</p>
+      <div class="bk-options">
+        <a class="bk-option" href="https://cal.com/thebarefootkinesiologist/first-steps" target="_blank" rel="noopener"><span><span class="bk-name">First Steps</span><span class="bk-meta">$150 &middot; 75 minutes &middot; start here</span></span><span class="bk-arrow">&rarr;</span></a>
+        <a class="bk-option" href="https://cal.com/thebarefootkinesiologist/rewild-package" target="_blank" rel="noopener"><span><span class="bk-name">The Rewild Package</span><span class="bk-meta">$699 &middot; 6 sessions over 3 months</span></span><span class="bk-arrow">&rarr;</span></a>
+        <a class="bk-option" href="https://cal.com/thebarefootkinesiologist/steady-tides" target="_blank" rel="noopener"><span><span class="bk-name">Steady Tides</span><span class="bk-meta">$130 &middot; 60 minutes &middot; monthly</span></span><span class="bk-arrow">&rarr;</span></a>
       </div>
-    </div>
-    <div class="wl-success" id="wlSuccess">
-      <div class="wl-success-ring">&#x2713;</div>
-      <h3 class="wl-success-title">You are on the list.</h3>
-      <p class="wl-success-body">Anita will be in touch personally when a space opens &mdash; or sooner if you have questions. In the meantime, keep exploring.</p>
-      <button class="btn-ghost" onclick="closeWaitlist()">Continue reading</button>
+      <div class="bk-times">
+        <span class="wl-session-label">Session times (Perth time)</span>
+        <p>Tuesday, Wednesday &amp; Thursday &middot; 6pm<br>Saturday &middot; 9am &amp; 11am</p>
+        <small>The booking page shows each time in your own time zone.</small>
+      </div>
+      <p class="wl-note bk-ask">Not sure which is right for you? <a href="mailto:hello@thebarefootkinesiologist.com" onclick="if(typeof openEnquiry==='function'){closeBooking();openEnquiry('Is this right for me?');return false;}">Ask Anita first</a></p>
     </div>
   </div>
 </div>
-
 <script>
-var wlSession = '';
-function openWaitlist(session) {
-  wlSession = session || '';
-  document.querySelectorAll('.wl-pill').forEach(function(p){
-    p.classList.toggle('active', p.textContent.trim() === wlSession);
-  });
+function openBooking() {
   document.getElementById('wlBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
-function closeWaitlist() {
-  document.getElementById('wlBackdrop').classList.remove('open');
-  document.body.style.overflow = '';
-  setTimeout(function(){
-    var fv = document.getElementById('wlFormView');
-    var sv = document.getElementById('wlSuccess');
-    if(fv) fv.style.display = '';
-    if(sv) sv.classList.remove('show');
-    var n = document.getElementById('wlName');
-    var e = document.getElementById('wlEmail');
-    var m = document.getElementById('wlMsg');
-    if(n){n.value='';n.classList.remove('wl-error');}
-    if(e){e.value='';e.classList.remove('wl-error');}
-    if(m) m.value='';
-    document.querySelectorAll('.wl-pill').forEach(function(p){p.classList.remove('active');});
-  }, 400);
-}
-function wlSelectPill(el) {
-  document.querySelectorAll('.wl-pill').forEach(function(p){p.classList.remove('active');});
-  el.classList.add('active');
-  wlSession = el.textContent.trim();
-}
-function wlSubmit() {
-  var nEl = document.getElementById('wlName');
-  var eEl = document.getElementById('wlEmail');
-  var name = nEl.value.trim();
-  var email = eEl.value.trim();
-  nEl.classList.toggle('wl-error', !name);
-  eEl.classList.toggle('wl-error', !email);
-  if (!name || !email) return;
-  var msg = document.getElementById('wlMsg') ? document.getElementById('wlMsg').value.trim() : '';
-  var payload = new URLSearchParams({
-    'form-name': 'waitlist',
-    'name': name,
-    'email': email,
-    'session': wlSession || 'General',
-    'message': msg
-  }).toString();
-  fetch('/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: payload
-  }).catch(function (err) { console.error('Waitlist submit error:', err); });
-  document.getElementById('wlFormView').style.display = 'none';
-  document.getElementById('wlSuccess').classList.add('show');
-}
-document.addEventListener('DOMContentLoaded', function(){
+function closeBooking() {
   var bd = document.getElementById('wlBackdrop');
-  if(bd) bd.addEventListener('click', function(e){ if(e.target===this) closeWaitlist(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeWaitlist(); });
-});
+  if (!bd || !bd.classList.contains('open')) return;
+  bd.classList.remove('open');
+  document.body.style.overflow = '';
+}
+(function(){
+  var bd = document.getElementById('wlBackdrop');
+  if (bd) bd.addEventListener('click', function(e){ if (e.target === this) closeBooking(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBooking(); });
+})();
 </script>
+<!-- END BOOKING MODAL -->
 
 <style>
-/* Enquiry pop-up — complete styles (so it works on pages without the waitlist pop-up) */
+/* Enquiry pop-up — complete styles (so it works on pages without the booking pop-up) */
 #enqBackdrop{position:fixed;inset:0;z-index:9000;background:rgba(14,28,26,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s;font-family:'Jost',sans-serif;}
 #enqBackdrop.open{opacity:1;pointer-events:all;}
 #enqBackdrop *,#enqBackdrop *::before,#enqBackdrop *::after{box-sizing:border-box;margin:0;padding:0;}

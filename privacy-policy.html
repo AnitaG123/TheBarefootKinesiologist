@@ -120,7 +120,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
       <li><a href="about.html">Anita</a></li>
       <li><a href="musings.html">Musings</a></li>
       <li><a href="quiz.html">Quiz</a></li>
-    <li><a href="sessions.html" class="nav-mobile-cta">Join the Waitlist</a></li>
+    <li><a href="sessions.html#sessions" class="nav-mobile-cta">Book a Session</a></li>
   </ul>
 </div>
 
@@ -132,7 +132,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
     <li><a href="about.html">Anita</a></li>
     <li><a href="musings.html">Musings</a></li>
     <li><a href="quiz.html">Quiz</a></li>
-    <li><a href="sessions.html" class="nav-cta">Join the Waitlist</a></li>
+    <li><a href="sessions.html#sessions" class="nav-cta">Book a Session</a></li>
   </ul>
   <button class="nav-hamburger" id="navHamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
@@ -160,7 +160,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
       <p class="policy-body">We collect personal information only when you choose to provide it. This may include:</p>
       <ul class="policy-list">
         <li>Your first name and email address when you download The Unbecoming Journal or join our newsletter</li>
-        <li>Your name, email address, and any personal details you share when joining the session waitlist</li>
+        <li>Your name, email address, and any details you share when you book a session (bookings are made through Cal.com and payments are processed by Stripe &mdash; we never see or store your card details)</li>
         <li>Information you share in direct email correspondence with Anita</li>
         <li>Session-related information discussed during your kinesiology sessions, held in strict confidence</li>
       </ul>
@@ -172,7 +172,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
       <p class="policy-body">We use your personal information only for the purposes for which it was collected:</p>
       <ul class="policy-list">
         <li>To send you The Unbecoming Journal or other requested resources</li>
-        <li>To add you to the session waitlist and contact you when a space becomes available</li>
+        <li>To confirm, manage and remind you about sessions you have booked</li>
         <li>To send occasional emails about EMK, Anita&rsquo;s practice, and related topics &mdash; only if you have opted in</li>
         <li>To respond to your enquiries and provide the services you have requested</li>
       </ul>
@@ -262,7 +262,7 @@ footer{background:var(--darker);padding:72px 64px 40px;border-top:0.5px solid rg
     <div>
       <div class="footer-col-head">Connect</div>
       <ul class="footer-list">
-        <li><a href="sessions.html">Join the Waitlist</a></li>
+        <li><a href="sessions.html#sessions">Book a Session</a></li>
         <li><a href="mailto:hello@thebarefootkinesiologist.com" onclick="openEnquiry('');return false;">Send an Enquiry</a></li>
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="disclaimer.html">Disclaimer</a></li>
@@ -305,7 +305,7 @@ window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', w
 </script>
 
 <style>
-/* Enquiry pop-up — complete styles (so it works on pages without the waitlist pop-up) */
+/* Enquiry pop-up — complete styles (so it works on pages without the booking pop-up) */
 #enqBackdrop{position:fixed;inset:0;z-index:9000;background:rgba(14,28,26,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s;font-family:'Jost',sans-serif;}
 #enqBackdrop.open{opacity:1;pointer-events:all;}
 #enqBackdrop *,#enqBackdrop *::before,#enqBackdrop *::after{box-sizing:border-box;margin:0;padding:0;}
