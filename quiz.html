@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Where Is Your Energy Being Pulled? — The Barefoot Kinesiologist</title>
-<meta name="description" content="A free self-awareness quiz to help you see which areas of your emotional and energetic world are asking for the most attention right now.">
+<meta name="description" content="A short self-awareness quiz to help you explore where your energy is going, what might need a little more attention and how you can begin making more space for yourself.">
 <meta property="og:title" content="Where Is Your Energy Being Pulled? — The Barefoot Kinesiologist">
 <meta property="og:description" content="7 questions. 2 minutes. A personalised energy map.">
 <meta property="og:type" content="website">
@@ -389,7 +389,7 @@ body {
 .chart-canvas-wrap {
   position: relative;
   width: 100%;
-  max-width: 300px;
+  max-width: 340px;
   aspect-ratio: 1;
 }
 .insight-card {
@@ -486,6 +486,19 @@ body {
 }
 .btn-retake:hover { color: rgba(255,255,255,0.7); }
 
+.email-sub + .email-sub { margin-top: 10px; margin-bottom: 26px; }
+.choose { border: none; text-align: left; margin-bottom: 20px; }
+.choose[hidden] { display: none; }
+.choose-text { font-size: 14px; color: var(--mid); line-height: 1.6; margin-bottom: 10px; }
+.choose-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.choose-opt { display: inline-flex; align-items: center; gap: 8px; background: var(--sand); border: 1.5px solid transparent; border-radius: var(--radius-md); padding: 10px 14px; font-size: 13px; color: var(--espresso); cursor: pointer; }
+.choose-opt:hover, .choose-opt:has(input:checked) { border-color: var(--tan); background: var(--tan-pale); }
+.choose-opt input { accent-color: var(--tan-dark); }
+.ins-content { display: flex; flex-direction: column; gap: 14px; }
+.results-grid > * { min-width: 0; }
+@media (max-width: 520px) { .chart-card { padding: 16px 10px; } }
+.score-key { font-size: 11px; color: var(--mid); line-height: 1.6; }
+
 /* ── Footer ───────────────────────────────────────────────────────────── */
 footer {
   text-align: center;
@@ -513,7 +526,7 @@ footer a { color: var(--tan-dark); text-decoration: none; }
   <section class="hero">
     <p class="hero-eyebrow">The Barefoot Kinesiologist · Free Quiz</p>
     <h1 class="hero-title">Where is your energy<br><em>being pulled</em><br>right now?</h1>
-    <p class="hero-sub">A short self-awareness quiz to help you see which areas of your emotional and energetic world are asking for the most attention.</p>
+    <p class="hero-sub">A short self-awareness quiz to help you explore where your energy is going, what might need a little more attention and how you can begin making more space for yourself.</p>
     <p class="hero-meta">7 questions &nbsp;·&nbsp; 2 minutes &nbsp;·&nbsp; A personalised energy map</p>
     <button class="btn-primary" onclick="goTo('page-quiz')">Begin the quiz</button>
     <div class="tide" aria-hidden="true">
@@ -555,9 +568,13 @@ footer a { color: var(--tan-dark); text-decoration: none; }
         <div class="email-icon">
           <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </div>
-        <h2 class="email-title">Your energy map<br>is ready</h2>
-        <p class="email-sub">Enter your name and email to see your personalised results — including which area is asking for the most support right now.</p>
-        <p class="email-note">I'll also send you a free grounding tool matched to your results.</p>
+        <h2 class="email-title">Your energy map<br>is ready.</h2>
+        <p class="email-sub">Understanding where your energy is going is a wonderful first step.</p>
+        <p class="email-sub">If you'd like a little support with what comes next, I'll send you a free practice matched to your results, along with occasional reflections and practical tools to help you make more space for yourself.</p>
+        <fieldset class="choose" id="choose" hidden>
+          <legend class="choose-text" id="choose-text"></legend>
+          <div class="choose-list" id="choose-list"></div>
+        </fieldset>
         <div class="field-group">
           <div>
             <label class="field-label" for="f-name">First name</label>
@@ -570,8 +587,8 @@ footer a { color: var(--tan-dark); text-decoration: none; }
             <p class="err-msg" id="err-email">Please enter a valid email address</p>
           </div>
         </div>
-        <button class="btn-reveal" id="btn-reveal" onclick="submitEmail()" disabled>Show my results</button>
-        <button class="btn-skip" onclick="skipEmail()">Skip — just show my results</button>
+        <button class="btn-reveal" id="btn-reveal" onclick="submitEmail()" disabled>Send me my personalised tool</button>
+        <button class="btn-skip" onclick="skipEmail()">Just show me my results</button>
         <p class="privacy-note">Your details are safe with me. I don't share your information with anyone, and you can unsubscribe any time. No spam, ever — just gentle support. See my <a href="privacy-policy.html" target="_blank" style="color:inherit;text-decoration:underline;">privacy policy</a>.</p>
       </div>
     </div>
@@ -585,7 +602,7 @@ footer a { color: var(--tan-dark); text-decoration: none; }
     <div class="results-header">
       <p class="results-eyebrow">Your energy map</p>
       <h2 class="results-title" id="res-title">Here is where your energy is being pulled</h2>
-      <p class="results-sub">Higher scores show where your energy is flowing most right now — not what is wrong with you, just where your system is asking for a little more support.</p>
+      <p class="results-sub">Your energy map is a reflection of your answers today. It is an invitation to explore what resonates with you, not a measure of your health, your worth or a clinical assessment.</p>
     </div>
 
     <div class="results-grid">
@@ -596,17 +613,17 @@ footer a { color: var(--tan-dark); text-decoration: none; }
       </div>
       <div class="insight-card">
         <div>
-          <p class="insight-top-label">Your main focus area</p>
-          <p class="insight-top-title" id="ins-title"></p>
-          <p class="insight-top-body" id="ins-body"></p>
+          <p class="insight-top-label" id="ins-label"></p>
+          <div class="ins-content" id="ins-content"></div>
         </div>
         <div class="score-bars" id="score-bars"></div>
+        <p class="score-key">A higher number simply means more of your energy may be going to that area at the moment.</p>
       </div>
     </div>
 
     <div class="cta-block">
       <p class="cta-title">Ready to go a little deeper?</p>
-      <p class="cta-body">Kinesiology sessions with Anita gently explore what is underneath these patterns — in a space that feels calm, safe, and completely judgment-free.</p>
+      <p class="cta-body">Kinesiology sessions with Anita are a gentle space to get curious about what came up for you: calm, unhurried and completely judgement-free.</p>
       <a class="btn-cta" href="sessions.html">Learn about sessions</a>
       <button class="btn-retake" onclick="retake()">Retake the quiz</button>
     </div>
@@ -624,12 +641,12 @@ const AREAS = [
   { key:'grounding', label:'Grounding & clarity', color:'#7FA4B8' },
 ];
 
-const INSIGHTS = {
-  nervous:   { title:'Your nervous system is asking for rest',           body:'You may be running on a baseline of low-level tension — the kind that feels normal because it has been there so long. Your body is not broken. It has learned to survive on high alert. Gently slowing down and learning to signal safety to your nervous system can change a lot.' },
-  selfworth: { title:'Your sense of self is doing a lot of quiet work',  body:'There may be an inner voice that is harder on you than it would ever be on a friend. Rebuilding trust in yourself — your instincts, your worth, your right to take up space — is not about confidence tricks. It is a slow, honest return to yourself.' },
-  patterns:  { title:'You may be ready to un-choose something',          body:'You can see the pattern clearly. You know it is there. But stopping it feels harder than it should. That is not a character flaw — it is your system protecting you in the only way it knows how. Understanding why the pattern exists is what starts to shift it.' },
-  body:      { title:'Your body has been speaking — and waiting to be heard', body:'The exhaustion that sleep does not fix. The tension that comes from nowhere. The physical responses you have learned to push through. These are not separate from your emotional world — they are part of it, and there is a lot of wisdom in them.' },
-  grounding: { title:'You are craving stillness and a sense of direction', body:'It may feel like your energy is scattered — pulled in too many directions at once, or like you are going through the motions without knowing what you actually want. Coming back to yourself often starts with small, consistent moments of grounding.' },
+var INSIGHTS = {
+  nervous:   { title:'Making more room for rest and ease', body:'Your answers suggest that rest and switching off might not always come easily right now. What might feel different if you had a little more room to slow down? Even a few unhurried minutes can be a lovely place to begin.' },
+  selfworth: { title:'Learning to trust and choose yourself', body:'You might notice that kindness comes more easily for other people than it does for you. What could it feel like to trust your own instincts a little more, and to let your needs count too?' },
+  patterns:  { title:'Opening up the possibility of choosing differently', body:'Perhaps some situations or responses feel familiar. What might open up if you met one of those moments with a little curiosity, and gave yourself the option of choosing differently?' },
+  body:      { title:'Reconnecting with your own needs', body:'Your body may have things to tell you that are easy to miss on a busy day. What might you notice if you paused to check in with how you feel and what you need?' },
+  grounding: { title:'Creating space for what matters to you', body:'Your energy may be going in several directions at the moment. What would you love to make more space for? A small, quiet moment to yourself can be a good place to listen for your own answer.' }
 };
 
 const QUESTIONS = [
@@ -645,11 +662,16 @@ const QUESTIONS = [
     opts:[{t:'Most days — it is hard to feel settled',s:3},{t:'Often, especially when things are busy',s:2},{t:'Occasionally',s:1},{t:'Rarely — I feel reasonably grounded',s:0}] },
   { text:'How do you speak to yourself when you make a mistake or fall short?', area:'selfworth',
     opts:[{t:'Harshly — I hold myself to very high standards',s:3},{t:'I am a bit tough on myself, then let it go',s:2},{t:'I try to be kind but it is not always easy',s:1},{t:'With fairly consistent compassion',s:0}] },
-  { text:'When you imagine feeling truly like yourself again, what feels most missing right now?', area:'grounding',
-    opts:[{t:'A sense of calm and clarity — I just want to feel settled',s:3},{t:'Trust in myself and my decisions',s:2},{t:'Understanding why I keep arriving at the same place',s:2},{t:'A deeper connection to my body and what it is telling me',s:2}] },
+  { text:'When you think about the next chapter of your life, what would you love to experience more of?', area:null,
+    // Question 7 is about what she would love more of, so it adds no points.
+    // "wish" links the answer to an area; it is used to suggest which practice to send.
+    opts:[{t:'Feeling relaxed and able to switch off',s:0,wish:'nervous'},{t:'Trusting myself and my decisions',s:0,wish:'selfworth'},{t:'Making choices that align with who I am today',s:0,wish:'patterns'},{t:'Feeling more connected to my body and its needs',s:0,wish:'body'},{t:'Having greater clarity about what I want',s:0,wish:'grounding'},{t:"I'm feeling pretty content with where I am right now",s:0,wish:null}] },
 ];
 
-const MAX = { nervous:6, selfworth:6, patterns:3, body:3, grounding:6 };
+// Highest possible points per area (questions 1 to 6, 3 points each)
+var MAX = { nervous:3, selfworth:6, patterns:3, body:3, grounding:3 };
+// If every area scores this or lower (out of 10), she sees the balanced result
+var BALANCED_MAX = 3;
 
 // ── State ─────────────────────────────────────────────────────────────────
 let cur = 0, answers = {}, radarInst = null, capturedName = '';
@@ -689,7 +711,7 @@ function renderQ() {
 function nextQ() {
   if (answers[cur] === undefined) return;
   cur++;
-  if (cur >= QUESTIONS.length) { goTo('page-email'); }
+  if (cur >= QUESTIONS.length) { renderChooser(); goTo('page-email'); }
   else renderQ();
 }
 
@@ -711,28 +733,23 @@ function submitEmail() {
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (!name || !emailOk) { validateForm(); return; }
   capturedName = name;
+  var norm = normalise(calcScores());
+  var r = getResult(norm);
+  var topLabel = areaLabel(chosenArea(r));
 
-  // ── MailerLite submission ─────────────────────────────────────────────
-  const ML_URL = 'https://assets.mailerlite.com/jsonp/2398898/forms/194676415946294374/subscribe';
-  const scores = calcScores();
-  const norm = normalise(scores);
-  const top = topArea(norm);
-  const topLabel = AREAS.find(a => a.key === top).label;
-  const scoreSummary = AREAS.map(a => `${a.label}: ${norm[a.key]}/10`).join(', ');
-
-  const fd = new FormData();
+  // MailerLite (mailing list)
+  var fd = new FormData();
   fd.append('fields[email]', email);
   fd.append('fields[name]', name);
   fd.append('fields[quiz_top_area]', topLabel);
-  fd.append('fields[quiz_scores]', scoreSummary);
+  fd.append('fields[quiz_scores]', AREAS.map(function (a) { return a.label + ': ' + norm[a.key] + '/10'; }).join(', '));
   fd.append('ml-submit', '1');
   fd.append('anticsrf', 'true');
+  fetch('https://assets.mailerlite.com/jsonp/2398898/forms/194676415946294374/subscribe', { method: 'POST', body: fd }).catch(function () {});
 
-  fetch(ML_URL, { method: 'POST', body: fd }).catch(() => {}); // silent fail — never block the user
-
-  // ── Zapier webhook (so Anita can see every quiz result) ───────────────
-  const WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/27806145/4dztk6m/';
-  fetch(WEBHOOK_URL, {
+  // Zapier. Must stay text/plain: browsers block the JSON content type here.
+  // top_focus_area is always one of the five area names, so the matching email still sends.
+  fetch('https://hooks.zapier.com/hooks/catch/27806145/4dztk6m/', {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
     body: JSON.stringify({
@@ -744,23 +761,24 @@ function submitEmail() {
       score_patterns_identity: norm.patterns,
       score_body_connection: norm.body,
       score_grounding_clarity: norm.grounding,
-    }),
-  }).catch(() => {}); // silent fail — never block the user
+      result_type: r.type,
+      highest_areas: r.type === 'balanced' ? '' : r.top.map(areaLabel).join(', '),
+      would_love_more_of: r.wishText
+    })
+  }).catch(function () {});
 
-  showResults(norm, top);
+  showResults(norm);
 }
 
 function skipEmail() {
   capturedName = '';
-  const scores = calcScores();
-  const norm = normalise(scores);
-  showResults(norm, topArea(norm));
+  showResults(normalise(calcScores()));
 }
 
 // ── Scores ────────────────────────────────────────────────────────────────
 function calcScores() {
   const s = { nervous:0, selfworth:0, patterns:0, body:0, grounding:0 };
-  QUESTIONS.forEach((q, i) => { if (answers[i] !== undefined) s[q.area] += q.opts[answers[i]].s; });
+  QUESTIONS.forEach((q, i) => { if (q.area && answers[i] !== undefined) s[q.area] += q.opts[answers[i]].s; });
   return s;
 }
 
@@ -770,22 +788,75 @@ function normalise(scores) {
   return n;
 }
 
-function topArea(norm) {
-  return AREAS.reduce((best, a) => norm[a.key] > norm[best.key] ? a : best, AREAS[0]).key;
+// Works out the result: 'balanced', 'shared' (a tie) or 'single'
+function getResult(norm) {
+  var high = Math.max.apply(null, AREAS.map(function (a) { return norm[a.key]; }));
+  var keys = AREAS.map(function (a) { return a.key; });
+  var top = keys.filter(function (k) { return norm[k] === high; });
+  var picked = QUESTIONS[QUESTIONS.length - 1].opts[answers[QUESTIONS.length - 1]];
+  var wish = picked ? picked.wish : null;
+  var type = high <= BALANCED_MAX ? 'balanced' : (top.length > 1 ? 'shared' : 'single');
+  var choices = type === 'balanced' ? keys : top;
+  // Suggested practice: her question 7 answer if it is one of the choices, otherwise her highest area
+  var suggested = choices.indexOf(wish) > -1 ? wish : top[0];
+  return { type: type, top: top, choices: choices, suggested: suggested, wish: wish, wishText: picked ? picked.t : '' };
+}
+
+function areaLabel(key) { return AREAS.filter(function (a) { return a.key === key; })[0].label; }
+
+// Email screen: for a tie or a balanced result, she chooses which practice she is sent
+function renderChooser() {
+  var r = getResult(normalise(calcScores()));
+  var box = document.getElementById('choose');
+  box.hidden = r.type === 'single';
+  document.getElementById('choose-text').textContent = r.type === 'balanced'
+    ? 'Your answers look fairly balanced today. Which area are you curious to explore?'
+    : (r.top.length === 2 ? 'Two' : 'A few') + ' areas came up equally for you. Which would you like your practice to support?';
+  document.getElementById('choose-list').innerHTML = r.choices.map(function (k) {
+    return '<label class="choose-opt"><input type="radio" name="practice" value="' + k + '"' +
+      (k === r.suggested ? ' checked' : '') + '><span>' + areaLabel(k) + '</span></label>';
+  }).join('');
+}
+
+function chosenArea(r) {
+  var el = document.querySelector('input[name="practice"]:checked');
+  return el && r.choices.indexOf(el.value) > -1 ? el.value : r.suggested;
+}
+
+function insightHtml(title, body) {
+  return '<div><p class="insight-top-title">' + title + '</p>' + (body ? '<p class="insight-top-body">' + body + '</p>' : '') + '</div>';
+}
+
+function renderInsight(r) {
+  var label, html;
+  if (r.type === 'balanced') {
+    label = 'A balanced map';
+    html = insightHtml('Your energy feels fairly balanced today',
+      'None of the five areas stood out strongly in your answers. ' + (r.wish
+        ? 'You said you would love more of this: <em>' + r.wishText.charAt(0).toLowerCase() + r.wishText.slice(1) + '</em>. What might a little more of that look like in your week?'
+        : 'You also said you are feeling pretty content with where you are, and that is worth enjoying. If you are curious, what would you love to keep making space for?'));
+  } else if (r.type === 'shared') {
+    label = (r.top.length === 2 ? 'Two' : 'A few') + ' areas to explore';
+    html = r.top.map(function (k) { return insightHtml(INSIGHTS[k].title, r.top.length === 2 ? INSIGHTS[k].body : ''); }).join('') +
+      '<p class="insight-top-body">' + (r.top.length === 2 ? 'Both' : 'These') + ' came up equally in your answers, so you can begin with whichever you feel most drawn to.</p>';
+  } else {
+    label = 'An area to explore';
+    html = insightHtml(INSIGHTS[r.top[0]].title, INSIGHTS[r.top[0]].body);
+  }
+  document.getElementById('ins-label').textContent = label;
+  document.getElementById('ins-content').innerHTML = html;
 }
 
 // ── Results ───────────────────────────────────────────────────────────────
-function showResults(norm, top) {
+function showResults(norm) {
   goTo('page-results');
 
   // Title
-  const nameStr = capturedName ? `, <span class="name-accent">${capturedName}</span>` : '';
-  document.getElementById('res-title').innerHTML = `Here is where your energy is being pulled${nameStr}`;
+  const nameStr = capturedName ? `, <span class="name-accent">${capturedName.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>` : '';
+  document.getElementById('res-title').innerHTML = (getResult(norm).type === 'balanced' ? 'Here is your energy map for today' : 'Here is where your energy is being pulled') + nameStr;
 
   // Insight
-  const ins = INSIGHTS[top];
-  document.getElementById('ins-title').textContent = ins.title;
-  document.getElementById('ins-body').textContent = ins.body;
+  renderInsight(getResult(norm));
 
   // Score bars
   const bars = document.getElementById('score-bars');
@@ -817,7 +888,7 @@ function showResults(norm, top) {
   radarInst = new Chart(ctx, {
     type: 'radar',
     data: {
-      labels: AREAS.map(a => a.label),
+      labels: AREAS.map(function (a) { return a.label.replace(' & ', ' &|').split('|'); }), // long labels on two lines
       datasets: [{
         data: AREAS.map(a => norm[a.key]),
         backgroundColor: 'rgba(196,168,130,0.18)',
@@ -841,7 +912,7 @@ function showResults(norm, top) {
         ticks: { stepSize: 2, display: false },
         grid: { color: 'rgba(44,37,32,0.07)' },
         angleLines: { color: 'rgba(44,37,32,0.07)' },
-        pointLabels: { color: '#6B5E54', font: { family: "'DM Sans'", size: 11 } },
+        pointLabels: { color: '#6B5E54', font: { family: "'DM Sans'", size: window.innerWidth < 360 ? 10 : 11 }, padding: 6 },
       }},
     },
   });
