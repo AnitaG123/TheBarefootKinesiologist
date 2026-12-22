@@ -753,6 +753,7 @@ function submitEmail() {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
     body: JSON.stringify({
+      date: new Date().toLocaleDateString('en-AU', { timeZone: 'Australia/Perth', day: '2-digit', month: '2-digit', year: 'numeric' }),
       first_name: name,
       email: email,
       top_focus_area: topLabel,
